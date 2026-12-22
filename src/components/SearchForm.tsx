@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef } from "react"
 import { ResultJson } from "../@types/SearchResult"
 import OutlinedInput from "@mui/material/OutlinedInput"
 import { outlinedInputClasses } from "@mui/material/OutlinedInput"
@@ -24,7 +24,7 @@ type ResultProps = {
 }
 
 export const SearchForm: React.FC<ResultProps> = ({ setQuery, result, setResult, setIsSearching }) => {
-  const [focused, setFocused] = useState<boolean>(false)
+  const focused = useRef<boolean>(false)
 
   /* 画面のロード時にinputがフォーカスされてすぐに検索できる状態にする */
   const FocusInputOnLoad = () => {
@@ -32,11 +32,11 @@ export const SearchForm: React.FC<ResultProps> = ({ setQuery, result, setResult,
 
     const input = document.getElementById("searchForm") as HTMLInputElement
     input.focus()
-    setFocused(true)
+    focused.current = true
   }
 
   useEffect(() => {
-    if (!focused) FocusInputOnLoad()
+    if (!focused.current) FocusInputOnLoad()
   })
 
   /* Enterが押されたら検索を実行する */
@@ -63,7 +63,7 @@ export const SearchForm: React.FC<ResultProps> = ({ setQuery, result, setResult,
         id="searchForm"
         endAdornment={
           <InputAdornment position="end">
-            <IconButton onClick={(_) => searchBooks()}>
+            <IconButton onClick={() => searchBooks()}>
               <SearchIcon />
             </IconButton>
           </InputAdornment>
