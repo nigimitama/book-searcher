@@ -18,8 +18,10 @@ const CiteText = ({ label, value }: CiteTextProps) => {
     <TextField
       label={label}
       defaultValue={value}
-      InputProps={{ size: "small" }}
-      inputProps={{ style: { fontSize: "12px", lineHeight: "1.1em", padding: "0px", margin: "0px" } }}
+      slotProps={{
+        input: { size: "small" },
+        htmlInput: { style: { fontSize: "12px", lineHeight: "1.1em", padding: "0px", margin: "0px" } },
+      }}
       fullWidth
       // NOTE: multiline={true} で rowsが未指定だと無限に再レンダリングするバグがある
       multiline
@@ -55,7 +57,7 @@ type CitationAccordionProps = { item: Item }
 
 export const CitationAccordion = ({ item }: CitationAccordionProps): React.JSX.Element => {
   return (
-    <Stack direction="row" justifyContent="center" sx={{ width: "100%" }}>
+    <Stack direction="row" sx={{ justifyContent: "center", width: "100%" }}>
       <Accordion elevation={2} sx={{ width: "95%" }}>
         <SmallAccordionSummary>
           <span style={{ fontSize: "0.85em", margin: "0px", display: "inline-flex", alignItems: "center" }}>

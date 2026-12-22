@@ -58,7 +58,7 @@ export const SearchForm: React.FC<ResultProps> = ({ setQuery, result, setResult,
   }
 
   return (
-    <Stack direction="row" justifyContent="center" spacing={2} sx={{ margin: "5px 0 5px 0" }}>
+    <Stack direction="row" spacing={2} sx={{ justifyContent: "center", margin: "5px 0 5px 0" }}>
       <SmallOutlinedInput
         id="searchForm"
         endAdornment={

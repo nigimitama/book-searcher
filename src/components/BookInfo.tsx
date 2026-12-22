@@ -29,7 +29,7 @@ export const BookInfo = ({ item }: BookInfoProps): React.JSX.Element => {
               {authors} - {item.volumeInfo.publisher} {publishedYear}
             </>
           }
-          secondaryTypographyProps={{ sx: { fontSize: "12px" } }}
+          slotProps={{ secondary: { sx: { fontSize: "12px" } } }}
         />
       </Stack>
     </ListItem>
