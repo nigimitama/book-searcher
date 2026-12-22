@@ -33,7 +33,7 @@ type FooterProps = {
 
 export const Footer: React.FC<FooterProps> = ({ query }) => {
   return (
-    <Stack direction="row" justifyContent="center" spacing={2}>
+    <Stack direction="row" spacing={2} sx={{ justifyContent: "center" }}>
       <LinkToGoogleBooks query={query} />
     </Stack>
   )
